@@ -1,0 +1,97 @@
+### Works with the VS Code "REST Client" extension or IntelliJ HTTP client.
+@base = http://localhost:8080/api
+@asha = 6744b0a1f1a2b3c4d5e6f004
+@ravi = 6744b0a1f1a2b3c4d5e6f002
+@priya = 6744b0a1f1a2b3c4d5e6f001
+@pending = 6744c0a1f1a2b3c4d5e6f703
+
+### Users
+GET {{base}}/users
+
+###
+GET {{base}}/users/{{asha}}
+
+###
+PATCH {{base}}/users/{{asha}}/active
+Content-Type: application/json
+
+{ "active": true }
+
+### Requests: list / filter / paginate (REQ-...007 is soft-deleted and must be absent)
+GET {{base}}/requests?status=PENDING&page=0&size=10
+
+###
+GET {{base}}/requests/{{pending}}
+
+###
+GET {{base}}/requests/by-user/{{asha}}
+
+### Create (DRAFT)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "New monitor for design team",
+  "description": "A 27-inch monitor for the design workstation.",
+  "category": "IT",
+  "priority": "MEDIUM",
+  "createdByUserId": "{{asha}}"
+}
+
+### Submit (replace ID with the one returned above)
+POST {{base}}/requests/REPLACE_ID/submit
+Content-Type: application/json
+
+{ "actorUserId": "{{asha}}" }
+
+### Approve
+POST {{base}}/requests/{{pending}}/approve
+Content-Type: application/json
+
+{ "reviewerUserId": "{{ravi}}", "reason": "Budget available" }
+
+### Reject (reason is mandatory)
+POST {{base}}/requests/{{pending}}/reject
+Content-Type: application/json
+
+{ "reviewerUserId": "{{ravi}}", "reason": "Out of budget this quarter" }
+
+### Close / archive / soft delete
+POST {{base}}/requests/REPLACE_ID/close
+Content-Type: application/json
+
+{ "actorUserId": "{{asha}}" }
+
+###
+POST {{base}}/requests/REPLACE_ID/archive
+Content-Type: application/json
+
+{ "actorUserId": "{{priya}}" }
+
+###
+DELETE {{base}}/requests/REPLACE_ID?actorUserId={{priya}}
+
+### ---- Negative tests ----
+### 404 unknown creator
+POST {{base}}/requests
+Content-Type: application/json
+
+{ "title":"x","description":"y","category":"IT","priority":"LOW","createdByUserId":"000000000000000000000000" }
+
+### 400 blank title + invalid enum
+POST {{base}}/requests
+Content-Type: application/json
+
+{ "title":"","description":"y","category":"NOPE","priority":"LOW","createdByUserId":"{{asha}}" }
+
+### 403 a USER trying to approve
+POST {{base}}/requests/{{pending}}/approve
+Content-Type: application/json
+
+{ "reviewerUserId": "{{asha}}" }
+
+### 409 approving a request that is not PENDING/ESCALATED (run on a DRAFT or CLOSED request)
+POST {{base}}/requests/REPLACE_ID/approve
+Content-Type: application/json
+
+{ "reviewerUserId": "{{ravi}}" }
