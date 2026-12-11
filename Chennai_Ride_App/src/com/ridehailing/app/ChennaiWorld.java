@@ -1,0 +1,1 @@
+package com.ridehailing.app;import com.ridehailing.model.common.ChennaiPlaces;public final class ChennaiWorld {private ChennaiWorld(){}public static void printPlaces(){System.out.println("Chennai service locations: Egmore, T. Nagar, Central, Koyambedu, Airport, Tambaram, Chromepet, Perungudi, Sholinganallur");}}

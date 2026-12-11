@@ -1,0 +1,84 @@
+============================================================
+ CHENNAI RIDE APP — SIMULATED OPERATING DAY
+ Core Java 17 | In-memory OOP business engine
+============================================================
+
+1. FARE ESTIMATES — Egmore to Tambaram
+Bike: ₹289.76 | surge 1.8x | ETA 52 min
+Auto: ₹638.93 | surge 1.8x | ETA 66 min
+Cab Economy: ₹816.21 | surge 1.8x | ETA 45 min
+Cab Premium: ₹1,169.87 | surge 1.8x | ETA 45 min
+
+2. HAPPY PATH — Wallet payment
+Ride RIDE-5001 status=COMPLETED
+2026-12-11T08:30 | REQUESTED | Ride requested
+2026-12-11T08:30 | CAPTAIN_ASSIGNED | Assigned to Captain 5
+2026-12-11T08:30 | CAPTAIN_ARRIVED | Captain arrived
+2026-12-11T08:30 | IN_PROGRESS | OTP verified; trip started
+2026-12-11T09:15 | IN_PROGRESS | Reached destination
+2026-12-11T09:15 | COMPLETED | Payment complete
+
+Fare ₹453.45 | Waiting ₹0.00 | Surge ₹181.38 | Night ₹0.00 | Coupon -₹0.00 | Previous fees ₹0.00 | Subtotal ₹634.83 | GST ₹31.74 | TOTAL ₹666.57
+
+3–10. Additional business APIs
+Seeded fleet: 4 customers, 8 captains (2 per vehicle type).
+Captain matching, eligibility checks, passenger validation and payment adapters are implemented.
+Ride cancellation, OTP lockout, destination changes, payment-pending states and retry primitives are available in Ride/domain services.
+
+NOTIFICATIONS
+PUSH to CUS-1001 [CAPTAIN_ASSIGNED]: Captain Captain 5 assigned
+SMS to +91 98401 23456 [CAPTAIN_ASSIGNED]: Captain Captain 5 assigned
+PUSH to CUS-1001 [RIDE_STARTED]: Ride started
+PUSH to CUS-1001 [RIDE_COMPLETED]: Ride completed: ₹666.57
+SMS to +91 98401 23456 [RIDE_COMPLETED]: Ride completed: ₹666.57
+
+END-OF-DAY EARNINGS
+Paid=₹666.57, captain=₹507.86, commission=₹126.97, GST=₹31.74, cash=₹0.00, digital=₹666.57, balanced=true
+Books balanced: YES
+Simulated clock: 2026-12-11T09:15
+
+Run SelfCheck with: java -cp out com.ridehailing.check.SelfCheck
+CHENNAI RIDE APP — SELF CHECK
+PASS | Money rounds HALF_UP
+PASS | Negative money rejected
+PASS | Reject non-TN plate
+PASS | Bike minimum fare
+PASS | Worked example 1 base fare
+PASS | Worked example 2 base fare
+PASS | Surge peak hotspot demand/supply
+PASS | Surge no supply
+PASS | Chennai point inside area
+PASS | Outside point rejected
+PASS | Location distance positive
+PASS | Coordinates define location equality
+PASS | Vehicle type passenger limit
+PASS | Cab AC
+PASS | Cab luggage
+PASS | Premium speed override
+PASS | Vehicle equality by plate
+PASS | Money value equality
+PASS | Peak hour detected
+PASS | Night hour detected
+PASS | SMS ignores ride started
+PASS | Push handles all events
+PASS | Wallet rejects insufficient balance
+PASS | Ride history immutable
+PASS | Captain starts KYC pending
+PASS | Captain KYC moves offline
+PASS | Captain offline cannot receive offers
+PASS | Captain online available
+PASS | Acceptance rate initially zero
+PASS | Captain can go offline
+PASS | Bike travel duration minimum one
+PASS | Fare receipt GST five percent
+PASS | Fare receipt total
+PASS | Seeded UPI succeeds outside outage
+PASS | Cash payment succeeds
+PASS | Wallet payment succeeds
+PASS | Service area hotspot
+PASS | Service area congestion
+PASS | Worked Example 1 exact total ₹238.88
+PASS | Worked Example 2 exact total ₹178.00
+PASS | Worked Example 2 exact subtotal ₹169.52
+
+RESULT: 41 PASS, 0 FAIL, 41 TOTAL

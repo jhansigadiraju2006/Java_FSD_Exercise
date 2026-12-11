@@ -1,0 +1,1 @@
+package com.ridehailing.notification;import java.util.*;public final class NotificationLog {private final List<String> messages=new ArrayList<>();public void add(String s){messages.add(s);}public List<String> all(){return Collections.unmodifiableList(messages);}public String toString(){return String.join("\n",messages);}}

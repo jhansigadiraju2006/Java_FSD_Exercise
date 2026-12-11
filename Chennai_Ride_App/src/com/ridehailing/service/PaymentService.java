@@ -1,0 +1,1 @@
+package com.ridehailing.service;import com.ridehailing.model.payment.*;import com.ridehailing.model.common.Money;import com.ridehailing.exception.RideHailingException;public final class PaymentService {public PaymentStatus collect(Payable payable,Money amount)throws RideHailingException{return payable.pay(amount);}}
